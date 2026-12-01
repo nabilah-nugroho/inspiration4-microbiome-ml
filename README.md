@@ -1,3 +1,16 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Inspiration4 Microbiome ML" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/XGBoost-boosting-1E8449" alt="XGBoost">
+  <img src="https://img.shields.io/badge/SHAP-interpretability-6C3483" alt="SHAP">
+  <img src="https://img.shields.io/badge/Data-NASA%20OSDR%20OSD--572-0B3D91" alt="NASA OSDR">
+  <img src="https://img.shields.io/badge/status-work%20in%20progress-F4B400" alt="Status">
+</p>
+
 # Inspiration4 Microbiome ML
 
 **Analisis Pergeseran Mikrobioma Awak dan Kapsul Misi Inspiration4 Berdasarkan Fase Misi Menggunakan Machine Learning yang Dapat Diinterpretasi**
@@ -54,6 +67,8 @@ inspiration4-microbiome-ml/
 ├── requirements.txt
 ├── .gitignore
 │
+├── assets/                   # gambar untuk README (banner, diagram)
+│
 ├── data/
 │   ├── raw/                  # data asli dari OSDR (tidak di-commit)
 │   ├── processed/            # data hasil preprocessing
@@ -82,6 +97,10 @@ inspiration4-microbiome-ml/
 
 ## Metodologi Ringkas
 
+<p align="center">
+  <img src="assets/pipeline.png" alt="Alur penelitian" width="100%">
+</p>
+
 1. **Akuisisi dan audit data.** Unduh OSD-572, gabungkan tabel kelimpahan dengan metadata, periksa nilai hilang, nol, dan distribusi kelas.
 2. **Preprocessing.** Penanganan nilai nol (pseudocount), penyaringan taksa berprevalensi rendah, transformasi *centered log-ratio* (CLR) untuk data komposisional, standardisasi fitur.
 3. **EDA dan analisis pergeseran.** Keragaman alfa dan beta, PCA/PCoA untuk visualisasi, PERMANOVA, dan uji diferensial kelimpahan (misalnya ANCOM-BC).
@@ -93,6 +112,14 @@ inspiration4-microbiome-ml/
 5. **Validasi.** *Grouped cross-validation* berbasis subjek (misalnya *leave-one-subject-out*) dan *nested cross-validation* untuk tuning hiperparameter. Seleksi fitur dan PCA dijalankan **di dalam fold** untuk mencegah kebocoran data. Sampel awak dan kapsul dimodelkan secara terpisah.
 6. **Evaluasi.** Macro-F1 dan akurasi seimbang sebagai metrik utama, ditambah presisi, recall, matriks konfusi, ROC-AUC bila sesuai, selang kepercayaan bootstrap, dan uji permutasi.
 7. **Interpretasi.** SHAP pada model terbaik, lalu triangulasi dengan hasil uji diferensial kelimpahan.
+
+### Mengapa validasi berbasis subjek
+
+Sampel dari subjek yang sama saling berkorelasi. Jika tersebar di data latih dan uji, model bisa belajar mengenali individu, bukan pola pergeseran antar-fase. Karena itu seluruh evaluasi memakai *grouped cross-validation*.
+
+<p align="center">
+  <img src="assets/validation.png" alt="Perbandingan random split dan grouped CV" width="90%">
+</p>
 
 Detail lengkap ada di [`reports/methodology.md`](reports/methodology.md).
 
@@ -147,6 +174,15 @@ Ringkasan hasil akan diisi setelah eksperimen selesai.
 | Regresi logistik | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
 | SVM | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
 | XGBoost | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+
+### Galeri hasil
+
+> Gambar di bawah akan tampil setelah file dari notebook disimpan ke `results/figures/` dengan nama yang sama.
+
+| Pergeseran komposisi | Matriks konfusi | Ringkasan SHAP |
+|:---:|:---:|:---:|
+| <img src="results/figures/pcoa_fase_misi.png" alt="PCoA per fase misi" width="300"> | <img src="results/figures/confusion_matrix_best.png" alt="Matriks konfusi model terbaik" width="300"> | <img src="results/figures/shap_summary.png" alt="Ringkasan SHAP" width="300"> |
+| PCoA per fase misi (RQ1, RQ4) | Model terbaik (RQ2) | Fitur teratas (RQ3) |
 
 Naskah lengkap: [`reports/manuscript.md`](reports/manuscript.md).
 
