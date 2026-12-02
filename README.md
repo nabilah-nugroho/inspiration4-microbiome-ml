@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/XGBoost-boosting-1E8449" alt="XGBoost">
   <img src="https://img.shields.io/badge/SHAP-interpretability-6C3483" alt="SHAP">
   <img src="https://img.shields.io/badge/Data-NASA%20OSDR%20OSD--572-0B3D91" alt="NASA OSDR">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
   <img src="https://img.shields.io/badge/status-work%20in%20progress-F4B400" alt="Status">
 </p>
 
@@ -47,16 +48,18 @@ Repositori ini berisi kode, notebook, hasil, dan naskah untuk proyek UAS **Pembe
 
 ## Dataset
 
-| Item | Keterangan |
-|---|---|
-| Sumber | NASA Open Science Data Repository (OSDR) |
-| Nomor akses | **OSD-572** |
-| Metadata utama | `Sample_ID`, fase penerbangan, lokasi tubuh atau permukaan kapsul |
-| Jumlah sampel | `[ ]` |
-| Jumlah subjek awak | `[ ]` |
-| Jumlah fitur (taksa) | `[ ]` |
+Data berasal dari NASA Open Science Data Repository (OSDR): **OSD-572** (sampel awak) dan **OSD-573** (sampel lingkungan kapsul). Pemodelan memakai dua file hasil preprocessing, `crew_prepared.csv` dan `capsule_prepared.csv`.
 
-Data mentah **tidak** disimpan di repositori ini. Unduh dari halaman studi OSD-572 di OSDR, lalu letakkan di `data/raw/`. Lihat [`data/README.md`](data/README.md) untuk kamus data dan instruksi unduh.
+| | Kru | Kapsul |
+|---|---|---|
+| Sampel | 299 | 38 |
+| Fitur (spesies, CLR) | 123 | 97 |
+| Unit kelompok (`subjek`) | 4 awak | 10 permukaan |
+| Lokasi | 10 lokasi tubuh | 10 permukaan |
+| Kelas `fase` | Pre-flight 113, In-flight 73, Post-flight 113 | Pre-flight 18, In-flight 20 |
+| Tugas klasifikasi | 3 kelas | Biner |
+
+Perhatikan bahwa kapsul tidak memiliki sampel Post-flight, sehingga perbandingan awak dan kapsul (RQ4) dibatasi pada Pre-flight vs In-flight. Data mentah dan kamus data lengkap ada di [`data/README.md`](data/README.md).
 
 ## Struktur Repositori
 
@@ -64,6 +67,7 @@ Data mentah **tidak** disimpan di repositori ini. Unduh dari halaman studi OSD-5
 inspiration4-microbiome-ml/
 │
 ├── README.md
+├── LICENSE
 ├── requirements.txt
 ├── .gitignore
 │
@@ -101,15 +105,15 @@ inspiration4-microbiome-ml/
   <img src="assets/pipeline.png" alt="Alur penelitian" width="100%">
 </p>
 
-1. **Akuisisi dan audit data.** Unduh OSD-572, gabungkan tabel kelimpahan dengan metadata, periksa nilai hilang, nol, dan distribusi kelas.
-2. **Preprocessing.** Penanganan nilai nol (pseudocount), penyaringan taksa berprevalensi rendah, transformasi *centered log-ratio* (CLR) untuk data komposisional, standardisasi fitur.
+1. **Akuisisi dan audit data.** Unduh OSD-572 dan OSD-573, gabungkan tabel kelimpahan dengan metadata, periksa nilai hilang, nol, dan distribusi kelas.
+2. **Preprocessing.** Tabel taksonomi MetaPhlAn disaring ke tingkat spesies (kru 953 menjadi 123 spesies, kapsul 459 menjadi 97), nilai nol ditangani dengan pseudocount, lalu ditransformasi *centered log-ratio* (CLR). Hasilnya tersimpan sebagai `crew_prepared.csv` dan `capsule_prepared.csv`. CLR tidak diterapkan ulang saat pemodelan, hanya standardisasi fitur di dalam fold.
 3. **EDA dan analisis pergeseran.** Keragaman alfa dan beta, PCA/PCoA untuk visualisasi, PERMANOVA, dan uji diferensial kelimpahan (misalnya ANCOM-BC).
-4. **Pemodelan.** Tiga algoritma dengan satu *baseline*:
+4. **Pemodelan.** Kru diklasifikasikan ke 3 fase, kapsul ke 2 fase. Tiga algoritma dengan satu *baseline*:
    - Dummy classifier (baseline)
    - Regresi logistik (L2 atau elastic net)
    - Support Vector Machine (kernel linear dan RBF)
    - XGBoost
-5. **Validasi.** *Grouped cross-validation* berbasis subjek (misalnya *leave-one-subject-out*) dan *nested cross-validation* untuk tuning hiperparameter. Seleksi fitur dan PCA dijalankan **di dalam fold** untuk mencegah kebocoran data. Sampel awak dan kapsul dimodelkan secara terpisah.
+5. **Validasi.** *Grouped cross-validation* dengan kelompok = kolom `subjek` (kru: 4 fold *leave-one-subject-out*, kapsul: 10 fold *leave-one-surface-out*) dan *nested cross-validation* untuk tuning. Seleksi fitur dan PCA dijalankan **di dalam fold**. Kolom `waktu`, `subjek`, `lokasi`, dan `sample_id` **tidak dipakai sebagai fitur** (`waktu` menentukan `fase` secara sempurna). Sampel awak dan kapsul dimodelkan secara terpisah, dan kinerja kru juga dilaporkan per lokasi tubuh.
 6. **Evaluasi.** Macro-F1 dan akurasi seimbang sebagai metrik utama, ditambah presisi, recall, matriks konfusi, ROC-AUC bila sesuai, selang kepercayaan bootstrap, dan uji permutasi.
 7. **Interpretasi.** SHAP pada model terbaik, lalu triangulasi dengan hasil uji diferensial kelimpahan.
 
@@ -168,6 +172,17 @@ Gambar disimpan ke `results/figures/` dan tabel ke `results/tables/`.
 
 Ringkasan hasil akan diisi setelah eksperimen selesai.
 
+**Kru (3 kelas, leave-one-subject-out):**
+
+| Model | Macro-F1 | Akurasi seimbang | Presisi | Recall |
+|---|---|---|---|---|
+| Dummy | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| Regresi logistik | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| SVM | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| XGBoost | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+
+**Kapsul (biner, leave-one-surface-out, eksploratif):**
+
 | Model | Macro-F1 | Akurasi seimbang | Presisi | Recall |
 |---|---|---|---|---|
 | Dummy | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
@@ -188,7 +203,9 @@ Naskah lengkap: [`reports/manuscript.md`](reports/manuscript.md).
 
 ## Keterbatasan
 
-- Jumlah subjek awak sangat terbatas, sehingga temuan bersifat **eksploratif**.
+- Hanya 4 awak, sehingga grouped CV pada kru menghasilkan 4 fold dan temuan bersifat **eksploratif**.
+- Data kapsul sangat kecil (38 sampel, 97 fitur) dan tidak memiliki fase Post-flight.
+- Lokasi tubuh adalah pengacau kuat pada mikrobioma, sehingga kinerja perlu dilihat juga per lokasi.
 - Struktur data longitudinal dan kelas yang tidak seimbang dapat memengaruhi stabilitas kinerja antar-fold.
 - Data berasal dari satu misi, sehingga generalisasi terbatas.
 - SHAP dan *feature importance* menjelaskan perilaku model, **bukan** hubungan sebab-akibat biologis.
@@ -222,4 +239,4 @@ Daftar referensi lengkap ada di [`references/references.bib`](references/referen
 
 ## Lisensi
 
-`[Pilih lisensi, misalnya MIT untuk kode]`. Data OSD-572 mengikuti ketentuan penggunaan NASA OSDR.
+Kode dan dokumentasi di repositori ini dirilis di bawah [Lisensi MIT](LICENSE). Data OSD-572 dan OSD-573 **bukan** bagian dari lisensi ini dan tetap mengikuti ketentuan penggunaan NASA OSDR.
