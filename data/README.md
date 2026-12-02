@@ -129,4 +129,4 @@ Gunakan `LeaveOneGroupOut` atau `GroupKFold` dari scikit-learn dengan `groups=g_
 
 ## Sumber dan sitasi
 
-Data berasal dari NASA Open Science Data Repository (https://osdr.nasa.gov) studi **OSD-572** dan **OSD-573**. Tabel taksonomi dihasilkan dari pipeline metagenomik MetaPhlAn yang disediakan OSDR (`GLDS-564` dan `GLDS-565`). Saat memakai data ini, sitasi studi OSDR terkait dan publikasi misi Inspiration4 sesuai ketentuan penggunaan data NASA OSDR. Detail sitasi: `[isi setelah diverifikasi di halaman studi]`. yapsyapsyaps
+Data berasal dari NASA Open Science Data Repository (https://osdr.nasa.gov) studi **OSD-572** dan **OSD-573**. Tabel taksonomi dihasilkan dari pipeline metagenomik MetaPhlAn yang disediakan OSDR (`GLDS-564` dan `GLDS-565`). Saat memakai data ini, sitasi studi OSDR terkait dan publikasi misi Inspiration4 sesuai ketentuan penggunaan data NASA OSDR. Detail sitasi: `[isi setelah diverifikasi di halaman studi]`. yapsyapsyapsyaps
