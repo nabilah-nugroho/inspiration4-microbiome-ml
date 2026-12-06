@@ -1,0 +1,127 @@
+Dataset,Fitur,Model,Group,Params
+Awak,Baseline,Dummy most_frequent,C001,{}
+Awak,Baseline,Dummy most_frequent,C002,{}
+Awak,Baseline,Dummy most_frequent,C003,{}
+Awak,Baseline,Dummy most_frequent,C004,{}
+Awak,Baseline,Dummy stratified,C001,{}
+Awak,Baseline,Dummy stratified,C002,{}
+Awak,Baseline,Dummy stratified,C003,{}
+Awak,Baseline,Dummy stratified,C004,{}
+Awak,Baseline,Dummy uniform,C001,{}
+Awak,Baseline,Dummy uniform,C002,{}
+Awak,Baseline,Dummy uniform,C003,{}
+Awak,Baseline,Dummy uniform,C004,{}
+Awak,Tanpa PCA,Logistic Regression,C001,"{""clf__C"": 0.01, ""clf__class_weight"": null}"
+Awak,Tanpa PCA,Logistic Regression,C002,"{""clf__C"": 0.01, ""clf__class_weight"": ""balanced""}"
+Awak,Tanpa PCA,Logistic Regression,C003,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Awak,Tanpa PCA,Logistic Regression,C004,"{""clf__C"": 0.01, ""clf__class_weight"": ""balanced""}"
+Awak,Tanpa PCA,SVM,C001,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Awak,Tanpa PCA,SVM,C002,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Awak,Tanpa PCA,SVM,C003,"{""clf__C"": 0.1, ""clf__class_weight"": ""balanced"", ""clf__kernel"": ""linear""}"
+Awak,Tanpa PCA,SVM,C004,"{""clf__C"": 1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Awak,Tanpa PCA,XGBoost,C001,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Awak,Tanpa PCA,XGBoost,C002,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Awak,Tanpa PCA,XGBoost,C003,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Awak,Tanpa PCA,XGBoost,C004,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Awak,Dengan PCA,Logistic Regression,C001,"{""clf__C"": 0.01, ""clf__class_weight"": ""balanced""}"
+Awak,Dengan PCA,Logistic Regression,C002,"{""clf__C"": 0.1, ""clf__class_weight"": ""balanced""}"
+Awak,Dengan PCA,Logistic Regression,C003,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Awak,Dengan PCA,Logistic Regression,C004,"{""clf__C"": 0.01, ""clf__class_weight"": ""balanced""}"
+Awak,Dengan PCA,SVM,C001,"{""clf__C"": 10, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Awak,Dengan PCA,SVM,C002,"{""clf__C"": 10, ""clf__class_weight"": ""balanced"", ""clf__kernel"": ""rbf""}"
+Awak,Dengan PCA,SVM,C003,"{""clf__C"": 10, ""clf__class_weight"": ""balanced"", ""clf__kernel"": ""linear""}"
+Awak,Dengan PCA,SVM,C004,"{""clf__C"": 0.1, ""clf__class_weight"": ""balanced"", ""clf__kernel"": ""linear""}"
+Awak,Dengan PCA,XGBoost,C001,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Awak,Dengan PCA,XGBoost,C002,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Awak,Dengan PCA,XGBoost,C003,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Awak,Dengan PCA,XGBoost,C004,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Kapsul,Baseline,Dummy most_frequent,Commode Panel,{}
+Kapsul,Baseline,Dummy most_frequent,Control Touch Screen - Left,{}
+Kapsul,Baseline,Dummy most_frequent,Control Touch Screen - Right,{}
+Kapsul,Baseline,Dummy most_frequent,Execute Button,{}
+Kapsul,Baseline,Dummy most_frequent,G-Meter Button,{}
+Kapsul,Baseline,Dummy most_frequent,Lid of Waste Locker,{}
+Kapsul,Baseline,Dummy most_frequent,Open Air Control,{}
+Kapsul,Baseline,Dummy most_frequent,Seat 2,{}
+Kapsul,Baseline,Dummy most_frequent,Side Hatch Mobility Aid,{}
+Kapsul,Baseline,Dummy most_frequent,Viewing Dome,{}
+Kapsul,Baseline,Dummy stratified,Commode Panel,{}
+Kapsul,Baseline,Dummy stratified,Control Touch Screen - Left,{}
+Kapsul,Baseline,Dummy stratified,Control Touch Screen - Right,{}
+Kapsul,Baseline,Dummy stratified,Execute Button,{}
+Kapsul,Baseline,Dummy stratified,G-Meter Button,{}
+Kapsul,Baseline,Dummy stratified,Lid of Waste Locker,{}
+Kapsul,Baseline,Dummy stratified,Open Air Control,{}
+Kapsul,Baseline,Dummy stratified,Seat 2,{}
+Kapsul,Baseline,Dummy stratified,Side Hatch Mobility Aid,{}
+Kapsul,Baseline,Dummy stratified,Viewing Dome,{}
+Kapsul,Baseline,Dummy uniform,Commode Panel,{}
+Kapsul,Baseline,Dummy uniform,Control Touch Screen - Left,{}
+Kapsul,Baseline,Dummy uniform,Control Touch Screen - Right,{}
+Kapsul,Baseline,Dummy uniform,Execute Button,{}
+Kapsul,Baseline,Dummy uniform,G-Meter Button,{}
+Kapsul,Baseline,Dummy uniform,Lid of Waste Locker,{}
+Kapsul,Baseline,Dummy uniform,Open Air Control,{}
+Kapsul,Baseline,Dummy uniform,Seat 2,{}
+Kapsul,Baseline,Dummy uniform,Side Hatch Mobility Aid,{}
+Kapsul,Baseline,Dummy uniform,Viewing Dome,{}
+Kapsul,Tanpa PCA,Logistic Regression,Commode Panel,"{""clf__C"": 1, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,Control Touch Screen - Left,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,Control Touch Screen - Right,"{""clf__C"": 0.01, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,Execute Button,"{""clf__C"": 0.01, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,G-Meter Button,"{""clf__C"": 0.01, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,Lid of Waste Locker,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,Open Air Control,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,Seat 2,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,Side Hatch Mobility Aid,"{""clf__C"": 1, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,Logistic Regression,Viewing Dome,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Tanpa PCA,SVM,Commode Panel,"{""clf__C"": 10, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Tanpa PCA,SVM,Control Touch Screen - Left,"{""clf__C"": 1, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Tanpa PCA,SVM,Control Touch Screen - Right,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Tanpa PCA,SVM,Execute Button,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Tanpa PCA,SVM,G-Meter Button,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Tanpa PCA,SVM,Lid of Waste Locker,"{""clf__C"": 1, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Tanpa PCA,SVM,Open Air Control,"{""clf__C"": 1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Tanpa PCA,SVM,Seat 2,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Tanpa PCA,SVM,Side Hatch Mobility Aid,"{""clf__C"": 1, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Tanpa PCA,SVM,Viewing Dome,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Tanpa PCA,XGBoost,Commode Panel,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,Control Touch Screen - Left,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,Control Touch Screen - Right,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,Execute Button,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,G-Meter Button,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,Lid of Waste Locker,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,Open Air Control,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,Seat 2,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,Side Hatch Mobility Aid,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Tanpa PCA,XGBoost,Viewing Dome,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,Logistic Regression,Commode Panel,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Dengan PCA,Logistic Regression,Control Touch Screen - Left,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Dengan PCA,Logistic Regression,Control Touch Screen - Right,"{""clf__C"": 0.1, ""clf__class_weight"": ""balanced""}"
+Kapsul,Dengan PCA,Logistic Regression,Execute Button,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Dengan PCA,Logistic Regression,G-Meter Button,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Dengan PCA,Logistic Regression,Lid of Waste Locker,"{""clf__C"": 0.1, ""clf__class_weight"": null}"
+Kapsul,Dengan PCA,Logistic Regression,Open Air Control,"{""clf__C"": 1, ""clf__class_weight"": ""balanced""}"
+Kapsul,Dengan PCA,Logistic Regression,Seat 2,"{""clf__C"": 1, ""clf__class_weight"": null}"
+Kapsul,Dengan PCA,Logistic Regression,Side Hatch Mobility Aid,"{""clf__C"": 1, ""clf__class_weight"": null}"
+Kapsul,Dengan PCA,Logistic Regression,Viewing Dome,"{""clf__C"": 1, ""clf__class_weight"": null}"
+Kapsul,Dengan PCA,SVM,Commode Panel,"{""clf__C"": 1, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Dengan PCA,SVM,Control Touch Screen - Left,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Dengan PCA,SVM,Control Touch Screen - Right,"{""clf__C"": 1, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Dengan PCA,SVM,Execute Button,"{""clf__C"": 10, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Dengan PCA,SVM,G-Meter Button,"{""clf__C"": 10, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Dengan PCA,SVM,Lid of Waste Locker,"{""clf__C"": 10, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Dengan PCA,SVM,Open Air Control,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Dengan PCA,SVM,Seat 2,"{""clf__C"": 1, ""clf__class_weight"": null, ""clf__kernel"": ""linear""}"
+Kapsul,Dengan PCA,SVM,Side Hatch Mobility Aid,"{""clf__C"": 0.1, ""clf__class_weight"": ""balanced"", ""clf__kernel"": ""linear""}"
+Kapsul,Dengan PCA,SVM,Viewing Dome,"{""clf__C"": 10, ""clf__class_weight"": null, ""clf__kernel"": ""rbf""}"
+Kapsul,Dengan PCA,XGBoost,Commode Panel,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,Control Touch Screen - Left,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,Control Touch Screen - Right,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,Execute Button,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,G-Meter Button,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,Lid of Waste Locker,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,Open Air Control,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 2, ""clf__n_estimators"": 30, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,Seat 2,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,Side Hatch Mobility Aid,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 3, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
+Kapsul,Dengan PCA,XGBoost,Viewing Dome,"{""clf__learning_rate"": 0.1, ""clf__max_depth"": 2, ""clf__n_estimators"": 60, ""clf__reg_lambda"": 1}"
